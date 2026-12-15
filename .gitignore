@@ -1,0 +1,6 @@
+# Interne Unterlagen (Gespraechsnotizen, PDF, Angebot) - nie ins oeffentliche Repo
+intern/
+*.pdf
+
+.DS_Store
+node_modules/

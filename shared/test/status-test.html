@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Prüfseite Statusanzeige – Entwurf</title>
+<style>
+  body { font: 18px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0 auto; max-width: 60rem; padding: 1.5rem; color: #1F2933; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #CBD2D9; vertical-align: top; }
+  .ok { color: #1E6B30; font-weight: 700; }
+  .fehler { color: #A61B1B; font-weight: 700; }
+  .zusammenfassung { font-size: 1.25rem; font-weight: 700; }
+  code { overflow-wrap: anywhere; }
+  td { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+<h1>Prüfseite Statusanzeige</h1>
+<p>Diese Seite rechnet feste Testfälle mit <code>shared/js/praxis-status.js</code> durch.
+Die Urlaubs-Fälle nutzen den Beispiel-Urlaub aus <code>praxis-daten.js</code> (19.–30. Juli 2027).
+Wird dieser ersetzt, ändern sich diese Ergebnisse erwartungsgemäß.</p>
+<p class="zusammenfassung" id="zusammenfassung">Prüfung läuft …</p>
+<div style="overflow-x:auto">
+<table>
+  <thead><tr><th scope="col">Ergebnis</th><th scope="col">Fall</th><th scope="col">Anzeige</th></tr></thead>
+  <tbody id="ergebnisse"></tbody>
+</table>
+</div>
+<h2>Live in den Entwürfen ausprobieren</h2>
+<p>An jede Seite lässt sich <code>?jetzt=JJJJ-MM-TTTHH:MM</code> anhängen, zum Beispiel
+<code>../../entwuerfe/entwurf-b-heute/index.html?jetzt=2026-12-25T10:00</code>.
+Mit <code>&amp;beispiel=1</code> zählt zusätzlich der Beispiel-Urlaub.</p>
+</main>
+<script src="../js/praxis-daten.js"></script>
+<script src="../js/praxis-status.js"></script>
+<script src="status-tests.js"></script>
+<script>
+(function () {
+  var e = window.STATUS_TEST_ERGEBNISSE, tb = document.getElementById("ergebnisse"), fehler = 0;
+  var esc = window.PraxisStatus.hilfe.esc;
+  e.forEach(function (x) {
+    if (!x.ok) fehler++;
+    var anzeige = [x.ist.titel, x.ist.grundText, x.ist.zeile].filter(Boolean).map(esc).join("<br>");
+    tb.insertAdjacentHTML("beforeend", "<tr><td class=\"" + (x.ok ? "ok\">bestanden" : "fehler\">Fehler") + "</td><td>" + esc(x.name) +
+      (x.ok ? "" : "<br>" + x.fehler.map(esc).join("<br>")) + "</td><td>" + anzeige + "</td></tr>");
+  });
+  document.getElementById("zusammenfassung").textContent = fehler
+    ? fehler + " von " + e.length + " Prüfungen fehlgeschlagen"
+    : "Alle " + e.length + " Prüfungen bestanden";
+})();
+</script>
+</body>
+</html>

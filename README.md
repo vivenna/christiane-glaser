@@ -7,9 +7,15 @@ Statisches HTML, CSS und etwas JavaScript – ohne Framework, ohne Build-Schritt
 
 ## Entwürfe ansehen
 
-1. `entwuerfe/index.html` per Doppelklick im Browser öffnen. Dort sind alle drei Entwürfe verlinkt.
+**Hauptentwurf ist A** – er liegt direkt im Hauptverzeichnis (`index.html`, `sprechzeiten.html`, `leistungen.html`, `praxis.html`, `kontakt.html`, …
+mit `css/` und `assets/`) und ist damit die Startseite der GitHub-Pages-Website. Gegenüber der ursprünglichen Fassung hat er einen
+nachtblauen Kopf und Startbereich (Blau-auf-Weiß wie B), eine Fußzeile mit Welle und drei Spalten (wie C), keine E-Mail-Adresse auf der
+Kontaktseite und als Sprachen nur Deutsch und Englisch.
+
+1. `entwuerfe/index.html` (bzw. `/entwuerfe/` auf der Website) öffnen. Dort sind alle drei Entwürfe verlinkt.
 2. Oder direkt:
-   - `entwuerfe/entwurf-a-klar/index.html` – A „Klar & Klassisch“ (Blau/Weiß/Grau, 5 Seiten)
+   - `index.html` im Hauptverzeichnis – A „Klar & Klassisch“ in der überarbeiteten Fassung (5 Seiten)
+   - `entwuerfe/entwurf-a-klar/` – nur noch Weiterleitungen auf die Seiten im Hauptverzeichnis, damit alte Links weiter funktionieren
    - `entwuerfe/entwurf-b-heute/index.html` – B „Heute im Blick“ (Dunkelblau, große Statusanzeige, 4 Seiten)
    - `entwuerfe/entwurf-c-warm/index.html` – C „Warm & Persönlich“ (Tannengrün/Sand/Terrakotta, 3 Seiten)
 
@@ -65,6 +71,8 @@ Gesetzliche Feiertage in Berlin werden automatisch berechnet (`shared/js/praxis-
 
 ```text
 christiane-glaser/
+├── index.html, *.html        Entwurf A (überarbeitet) = Startseite der Website
+├── css/, assets/             Gestaltung, Schriften und Logos von Entwurf A
 ├── MASTER_PROMPT.md          Auftrag und verbindliche Praxisdaten
 ├── README.md
 ├── docs/

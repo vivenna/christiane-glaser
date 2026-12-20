@@ -6,7 +6,7 @@
 - [ ] Offizieller Praxisname für Logo und Seitentitel (Entwurf B nutzt im Logo „Hausarztpraxis Christiane Glaser“)
 - [ ] Praxisgemeinschaft: mit wem, und soll das auf der Website stehen? (Steht derzeit nicht auf der Website.)
 - [ ] Werden neue Patientinnen und Patienten aufgenommen?
-- [ ] Sprachen Englisch und Russisch bestätigen (in den Entwürfen als „noch zu bestätigen“ markiert)
+- [ ] Sprachen bestätigen: Entwurf A (Startseite) nennt nur Deutsch und Englisch; B und C nennen noch Englisch und Russisch als „noch zu bestätigen“
 
 ## Zeiten und Abläufe
 

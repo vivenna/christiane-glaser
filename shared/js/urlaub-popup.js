@@ -54,12 +54,13 @@
     o.className = "up-overlay";
     o.innerHTML = html;
     document.body.appendChild(o);
-    var vorher = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = "hidden";
+    /* Seite hinter dem Fenster nicht scrollen lassen, die Scrollleiste bleibt aber sichtbar */
+    function sperre(e) { if (!e.target.closest(".up-karte")) e.preventDefault(); }
+    o.addEventListener("wheel", sperre, { passive: false });
+    o.addEventListener("touchmove", sperre, { passive: false });
 
     function zu() {
       o.classList.remove("up-sichtbar");
-      document.documentElement.style.overflow = vorher;
       document.removeEventListener("keydown", taste);
       setTimeout(function () { o.remove(); }, 250);
       if (knopf) knopf.focus();

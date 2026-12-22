@@ -188,6 +188,7 @@
     }
     if (r.zustand === "geschlossen") r.naechste = naechsterSprechtag(plusTage(j.datum, 1), mitBeispiel);
     if (r.zustand === "offen") r.danach = naechsterSprechtag(plusTage(j.datum, 1), mitBeispiel);
+    r.imUrlaub = !!urlaubAm(iso(j.datum), mitBeispiel);
     r.texte = texte(r);
     return r;
   }
@@ -220,7 +221,8 @@
       else if (r.grund === "feierabend") t.grund = "Die Sprechstunde ist für heute beendet.";
       else t.grund = "Heute ist keine Sprechstunde.";
       t.zeile = n ? "Nächste Sprechzeit: " + naechsteText : "";
-      t.kurz = n ? "Geschlossen · wieder " + format.relativ(n.datum, h.datum) + ", " + uhr(n.sz.von) + " Uhr" : "Geschlossen";
+      t.kurz = r.imUrlaub ? "Geschlossen · Urlaub"
+        : n ? "Geschlossen · wieder " + format.relativ(n.datum, h.datum) + ", " + uhr(n.sz.von) + " Uhr" : "Geschlossen";
     }
     t.naechste = naechsteText;
     return t;
